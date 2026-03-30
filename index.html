@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Weather</h1>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Search city..."/>
+      <button onclick="getWeather()">Search</button>
+    </div>
+
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <div id="weatherCard" style="display:none">
+      <div class="weather-main">
+        <div class="city-name" id="cityName"></div>
+        <div class="icon-wrap">
+          <span class="weather-icon" id="weatherIcon">⛅</span>
+          <div class="pulse"></div>
+        </div>
+        <div id="temperature"></div>
+        <div id="description"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-val" id="wind">--</div>
+          <div class="stat-label">Wind</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🧭</div>
+          <div class="stat-val" id="winddir">--</div>
+          <div class="stat-label">Direction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-val" id="feelslike">--</div>
+          <div class="stat-label">Feels like</div>
+        </div>
+      </div>
+
+      <div class="unit-toggle">
+        <button class="unit-btn active" id="btnC" onclick="setUnit('C')">°C Celsius</button>
+        <button class="unit-btn"        id="btnF" onclick="setUnit('F')">°F Fahrenheit</button>
+      </div>
+    </div>
+
+    <p id="errorMsg">City not found. Please try again.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
